@@ -11,7 +11,7 @@ describe('ProjetService', () => {
   let service: ProjetService;
   let httpMock: HttpTestingController;
 
-  const api = 'http://localhost:8080/projet';
+  const api = '/api/projet';
 
   const projet: Projet = {
     id: 1,
