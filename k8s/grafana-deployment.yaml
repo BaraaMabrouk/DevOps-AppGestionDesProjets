@@ -5,6 +5,9 @@ metadata:
   namespace: devops
 spec:
   replicas: 1
+  progressDeadlineSeconds: 1800
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: grafana
@@ -13,8 +16,17 @@ spec:
       labels:
         app: grafana
     spec:
+      securityContext:
+        fsGroup: 472
       containers:
         - name: grafana
           image: baraamk/devops-grafana:latest
           ports:
             - containerPort: 3000
+          volumeMounts:
+            - name: grafana-storage
+              mountPath: /var/lib/grafana
+      volumes:
+        - name: grafana-storage
+          persistentVolumeClaim:
+            claimName: grafana-pvc
